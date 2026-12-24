@@ -1,5 +1,5 @@
 patch:
-  style/horizontal: true
+  style/horizontal: false
   style/inline_preedit: false
 
   app_options:
