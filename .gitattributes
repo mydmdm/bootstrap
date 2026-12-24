@@ -1,0 +1,4 @@
+*.sh text eol=lf
+/skills/setup-bare-metal-linux/config/screenrc text eol=lf
+/skills/setup-bare-metal-linux/config/vim/** text eol=lf
+/skills/setup-bare-metal-linux/config/emacs/_emacs -text

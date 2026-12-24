@@ -1,43 +1,18 @@
-Usage
-====
+# Bootstrap
 
-This repository contains some useful scripts and configurations for setting up a new working environment, particularly for deep learning research.
+Agent-ready setup workflows for development machines, with an emphasis on deep learning environments.
 
-## Scripts
+## Setup skills
 
-The `scripts` directory contains the following scripts:
-| Script | Description |
+| Target | Skill |
 | --- | --- |
-| `switch-cuda.sh` | Switch between different CUDA versions. |
-| `setup_git.sh` | Setup git configurations. |
-| `setup_conda.sh` | Install and setup conda configurations. |
-| `test_python_env.sh` | Test python environment. |
+| Linux bare metal | [Git, Python/Conda, NVIDIA CUDA/PyTorch, GNU Screen, and optional editor configs](./skills/setup-bare-metal-linux/SKILL.md) |
+| Windows 10/11 | [Weasel and Rime Ice input method](./skills/setup-rime/SKILL.md) |
 
-## Windows input method
+Point your agent at [AGENTS.md](./AGENTS.md) and tell it which machine and components to configure. On the target Linux host, start with a read-only check:
 
-The [setup-rime skill](./skills/setup-rime/SKILL.md) installs Weasel and reproduces the Rime Ice Chinese/English input configuration on a new Windows machine.
-
-## Frequently used commands
-
-- To install `PyTorch` with `CUDA` support (refer to [PyTorch](https://pytorch.org/get-started/locally/))
 ```bash
-conda install pytorch torchvision torchaudio pytorch-cuda=12.1 -c pytorch -c nvidia
+bash skills/setup-bare-metal-linux/setup.sh check
 ```
 
-- Check status of nvidia driver (e.g., when `nvidia-smi` is not working).
-```bash
-dkms status
-sudo dpkg --configure -a
-```
-
-## References
-Some useful configuration and scripts to configure a new working environment.
-
-### CUDA compatibility
-Actually we need not worry about the preinstalled cuda versions. According to [this reply](https://discuss.pytorch.org/t/install-pytorch-for-cuda-11-3-with-pip/152299/5)
->  the pip wheels and conda binaries ship with their own CUDA runtime as mentioned before. The system-wide installed CUDA toolkit will be used if you are building PyTorch from source or a custom CUDA extenstion.
-
-To switch between cuda versions, refer to [switch-cuda](https://github.com/phohenecker/switch-cuda)
-
-
-
+The Linux skill bundles the historical Vim and Emacs configurations for opt-in use; it does not install them by default.
