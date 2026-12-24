@@ -13,6 +13,10 @@ The `scripts` directory contains the following scripts:
 | `setup_conda.sh` | Install and setup conda configurations. |
 | `test_python_env.sh` | Test python environment. |
 
+## Windows input method
+
+The [setup-rime skill](./skills/setup-rime/SKILL.md) installs Weasel and reproduces the Rime Ice Chinese/English input configuration on a new Windows machine.
+
 ## Frequently used commands
 
 - To install `PyTorch` with `CUDA` support (refer to [PyTorch](https://pytorch.org/get-started/locally/))

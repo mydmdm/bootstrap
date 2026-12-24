@@ -1,0 +1,13 @@
+patch:
+  translator/spelling_hints: 0
+  translator/always_show_comments: false
+  speller/alphabet/+: "-"
+
+  melt_eng/enable_completion: true
+  melt_eng/initial_quality: 1.5
+  melt_eng/enable_user_dict: true
+  melt_eng/enable_sentence: true
+
+  reduce_english_candidates/mode: none
+  engine/filters/+:
+    - lua_filter@*english_exact_first

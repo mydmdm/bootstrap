@@ -1,0 +1,19 @@
+patch:
+  style/horizontal: true
+  style/inline_preedit: false
+
+  app_options:
+    windowsterminal.exe:
+      ascii_mode: true
+    cmd.exe:
+      ascii_mode: true
+    powershell.exe:
+      ascii_mode: true
+    pwsh.exe:
+      ascii_mode: true
+    code.exe:
+      ascii_mode: true
+    cursor.exe:
+      ascii_mode: true
+    pycharm64.exe:
+      ascii_mode: true

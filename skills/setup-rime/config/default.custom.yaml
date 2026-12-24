@@ -1,0 +1,26 @@
+patch:
+  schema_list:
+    - {schema: rime_ice}
+  menu/page_size: 6
+
+  # In the pinned preset, indices 4 and 5 bind minus and equal to paging.
+  key_binder/bindings/@4: {}
+  key_binder/bindings/@5: {}
+  key_binder/bindings/+:
+    - {when: has_menu, accept: Up, send: Page_Up}
+    - {when: has_menu, accept: Down, send: Page_Down}
+    - {when: has_menu, accept: comma, send: Page_Up}
+    - {when: has_menu, accept: period, send: Page_Down}
+
+  punctuator/half_shape/+:
+    "`": "`"
+    "~": "~"
+    "/": "/"
+    "\\": "\\"
+    "|": "|"
+    "[": "["
+    "]": "]"
+    "{": "{"
+    "}": "}"
+    "<": "<"
+    ">": ">"
