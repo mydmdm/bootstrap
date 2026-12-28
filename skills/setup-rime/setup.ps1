@@ -49,7 +49,7 @@ if (-not $RimeUserDir) {
 }
 $RimeUserDir = [IO.Path]::GetFullPath([Environment]::ExpandEnvironmentVariables($RimeUserDir))
 $config = Join-Path $PSScriptRoot 'config'
-$overrides = 'default.custom.yaml', 'weasel.custom.yaml', 'rime_ice.custom.yaml', 'lua\english_exact_first.lua'
+$overrides = 'default.custom.yaml', 'weasel.custom.yaml', 'rime_ice.custom.yaml'
 foreach ($file in $overrides) {
     if (-not (Test-Path -LiteralPath (Join-Path $config $file) -PathType Leaf)) {
         throw "Missing repository override: $file"
@@ -143,8 +143,11 @@ try {
             -not (Test-Path -LiteralPath (Join-Path $build 'melt_eng.prism.bin') -PathType Leaf) -or
             -not (Test-Path -LiteralPath $schema -PathType Leaf) -or
             -not (Select-String -LiteralPath $schema -Pattern '^  dictionary: melt_eng$' -Quiet) -or
-            -not (Select-String -LiteralPath $schema -SimpleMatch 'lua_filter@*english_exact_first' -Quiet)) {
+            -not (Test-Path -LiteralPath (Join-Path $build 'rime_ice.prism.bin') -PathType Leaf)) {
             throw "Expected compiled Rime Ice files not found in '$build'. Check the logs under '$env:TEMP\rime.weasel'."
+        }
+        if (Select-String -LiteralPath $schema -Pattern 'english_exact_first|abbrev/' -Quiet) {
+            throw "English-first sorting or abbreviated Pinyin is still enabled in '$schema'."
         }
         Write-Host 'Weasel produced the expected schema and dictionary. Confirm input in Notepad.'
     }
